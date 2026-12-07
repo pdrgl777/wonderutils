@@ -16,6 +16,29 @@ alcance-de-bau:
   # De quantos em quantos ticks checar para onde cada jogador está mirando (20 ticks = 1 segundo)
   intervalo-ticks: 4
 
+# Usar blocos de utilidade sem colocar no chão: segure o item na mão e clique
+# com o botão direito no ar. No Java também dá pra clicar com o botão direito
+# no item dentro do próprio inventário (com o cursor vazio).
+# A shulker salva o que você mexe na hora, então não perde nem duplica item
+# se a internet cair, se o jogador morrer ou se o servidor fechar.
+blocos-portateis:
+  ativado: true
+  clicar-no-ar: true
+  clicar-no-inventario: true
+  blocos:
+    shulker-box: true
+    bau-do-ender: true
+    mesa-de-trabalho: true
+    # Com a mesa de encantamento portátil, só contam as estantes perto de você
+    mesa-de-encantamento: true
+    # A bigorna portátil não se desgasta
+    bigorna: true
+    rebolo: true
+    cortador-de-pedras: true
+    mesa-de-ferraria: true
+    mesa-de-cartografia: true
+    tear: true
+
 # Antes de dropar um item valioso, pede pra apertar de novo.
 # O primeiro drop é cancelado e aparece um aviso na barra de ação;
 # dropando o mesmo item de novo dentro do tempo abaixo, ele cai.

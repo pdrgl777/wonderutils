@@ -31,6 +31,12 @@ Ao dropar um item valioso, o primeiro drop é cancelado e a barra de ação pede
 - **Itens renomeados** na bigorna: sempre.
 - **Lista fixa:** ovo e cabeça de dragão, élitros, estrela do Nether, sinalizador, conduíte, coração do mar, totem, maçã dourada encantada, núcleo pesado, maça, tridente, chaves de câmara, cristal do End, tudo de netherite, todas as shulkers e todos os moldes de ferraria. Aceita `*` como coringa.
 
+### Blocos portáteis
+Segure o bloco e clique com o botão direito **no ar** para usar sem colocar no chão. No Java também dá pra clicar com o botão direito no item **dentro do inventário**.
+- **Shulker box**, **baú do ender**, **mesa de trabalho**, **mesa de encantamento**, **bigorna**, **rebolo**, **cortador de pedras**, **mesa de ferraria**, **mesa de cartografia** e **tear**. Cada um liga e desliga separado.
+- A shulker salva cada mudança na hora, fica travada enquanto está aberta e não aceita outra shulker dentro. Não perde nem duplica item com queda de internet, morte ou servidor fechando.
+- A mesa de encantamento portátil só conta as estantes perto de você; a bigorna portátil não se desgasta.
+
 ## Comandos
 
 | Comando | O que faz | Permissão |
@@ -57,6 +63,7 @@ O jar sai em `build/libs/`. Se não tiver o Gradle Wrapper, rode `gradle wrapper
 
 | Versão | Mudanças |
 |---|---|
+| 1.3.0 | Blocos portáteis (shulker, baú do ender e mesas de utilidade) |
 | 1.2.0 | Proteção de drop por número de encantamentos (arco/besta e ferramentas); tridente na lista fixa |
 | 1.1.0 | Proteção de drop |
 | 1.0.0 | Click Through + alcance de baú |
