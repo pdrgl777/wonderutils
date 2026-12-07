@@ -1,0 +1,19 @@
+name: WonderUtils
+version: 1.2.0
+main: br.wonder.utils.WonderUtils
+api-version: '1.21'
+description: Utilidades do servidor (Click Through, alcance de baú e proteção de drop).
+commands:
+  clickthrough:
+    description: Liga ou desliga o Click Through só pra você.
+    usage: /<command>
+    aliases: [ct]
+  wonderutils:
+    description: Comandos do Wonder Utils.
+    usage: /<command> reload
+    aliases: [wu]
+    permission: wonderutils.admin
+permissions:
+  wonderutils.admin:
+    description: Permite usar /wonderutils reload
+    default: op

@@ -1,0 +1,63 @@
+# Wonder Utils
+# Depois de mudar algo aqui, use /wonderutils reload (ou /wu reload).
+
+# Clicar com o botão direito numa placa de parede ou numa moldura (com item) presa
+# num baú, barril, shulker etc. abre o baú. Agachado = comportamento normal.
+# Cada jogador pode desligar só pra ele com /ct
+click-through:
+  ativado: true
+
+# Alcance maior só quando o jogador está mirando num baú/barril/shulker/etc.
+# Para outros blocos o alcance continua o normal (4.5).
+alcance-de-bau:
+  ativado: true
+  # Até onde dá pra abrir baús, em blocos (máximo 10)
+  alcance: 6.0
+  # De quantos em quantos ticks checar para onde cada jogador está mirando (20 ticks = 1 segundo)
+  intervalo-ticks: 4
+
+# Antes de dropar um item valioso, pede pra apertar de novo.
+# O primeiro drop é cancelado e aparece um aviso na barra de ação;
+# dropando o mesmo item de novo dentro do tempo abaixo, ele cai.
+protecao-de-drop:
+  ativado: true
+  # Tempo (em segundos) para confirmar o drop
+  tempo-para-confirmar: 3.0
+  # Mensagem na barra de ação. Use & para cores e {segundos} para o tempo.
+  mensagem: "&e⚠ Item valioso! Drope de novo em {segundos}s para confirmar"
+
+  # Arco e besta: só pede confirmação com MAIS de X encantamentos
+  arco-e-besta:
+    ativado: true
+    mais-de-x-encantamentos: 2
+
+  # Picaretas, machados, pás, enxadas, espadas e lanças.
+  # De diamante e netherite: SEMPRE pede confirmação.
+  # Dos outros materiais: só com MAIS de X encantamentos.
+  ferramentas:
+    ativado: true
+    mais-de-x-encantamentos: 3
+
+  # Itens renomeados na bigorna
+  itens-renomeados: true
+
+  # Itens que SEMPRE pedem confirmação (nomes em inglês do Minecraft; * vale como coringa)
+  itens:
+    - DRAGON_EGG
+    - DRAGON_HEAD
+    - ELYTRA
+    - NETHER_STAR
+    - BEACON
+    - CONDUIT
+    - HEART_OF_THE_SEA
+    - TOTEM_OF_UNDYING
+    - ENCHANTED_GOLDEN_APPLE
+    - HEAVY_CORE
+    - MACE
+    - TRIDENT
+    - TRIAL_KEY
+    - OMINOUS_TRIAL_KEY
+    - END_CRYSTAL
+    - NETHERITE_*
+    - "*SHULKER_BOX"
+    - "*_SMITHING_TEMPLATE"
