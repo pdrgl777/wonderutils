@@ -43,6 +43,7 @@ code{font-size:14px;background:var(--inset);padding:1px 5px;border:1px solid var
 /* Funções */
 .mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
 .mods .panel{margin:0}
+.mods .panel:last-child:nth-child(odd){grid-column:1/-1}
 @media(max-width:800px){.mods{grid-template-columns:minmax(0,1fr)}}
 .mod .in>p{margin:0 0 12px}
 .mod ul{margin:0;padding-inline-start:20px}
@@ -100,17 +101,7 @@ footer{text-align:center;font-size:14px;color:var(--mute);padding:8px 0 24px}
         <li>Tinta e favo de mel continuam funcionando na placa.</li>
         <li>Respeita plugins de proteção.</li>
         <li><code>/ct</code> liga e desliga só pra você.</li>
-      </ul>
-    </div>
-  </article>
-  <article class="panel mod">
-    <div class="bar"><h2>Alcance de baú</h2></div>
-    <div class="in">
-      <p>Mirando num container, o alcance vai até <b>6 blocos</b>, então dá pra abrir aquele baú lá no alto do armazém sem pular.</p>
-      <ul>
-        <li>Para qualquer outro bloco o alcance continua o normal.</li>
-        <li>Leve: uma checagem curta por jogador a cada 0,2 s.</li>
-        <li>Alcance configurável até 10 blocos.</li>
+        <li><b>Alcance de baú melhorado:</b> dá pra abrir containers de mais longe.</li>
       </ul>
     </div>
   </article>
