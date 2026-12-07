@@ -4,6 +4,8 @@
 
 <h1 align="center">Wonder Utils</h1>
 
+<p align="center"><a href="https://pdrgl777.github.io/wonderutils/"><b>Site e download</b></a></p>
+
 <p align="center">
   Utilidades de qualidade de vida para servidores Paper 26.3, num jar só.<br>
   Tudo roda no servidor, então funciona igual para jogadores Java e Bedrock (Geyser).
@@ -46,7 +48,7 @@ Segure o bloco e clique com o botão direito **no ar** para usar sem colocar no 
 
 ## Instalar
 
-1. Baixe o `WonderUtils-x.y.z.jar` em Releases.
+1. Baixe o `WonderUtils.jar` no [site](https://pdrgl777.github.io/wonderutils/) ou em Releases.
 2. Coloque na pasta `plugins` e reinicie o servidor.
 
 ## Compilar
@@ -63,7 +65,4 @@ O jar sai em `build/libs/`. Se não tiver o Gradle Wrapper, rode `gradle wrapper
 
 | Versão | Mudanças |
 |---|---|
-| 1.3.0 | Blocos portáteis (shulker, baú do ender e mesas de utilidade) |
-| 1.2.0 | Proteção de drop por número de encantamentos (arco/besta e ferramentas); tridente na lista fixa |
-| 1.1.0 | Proteção de drop |
-| 1.0.0 | Click Through + alcance de baú |
+| 1.0.0 | Primeira versão pública: Click Through, alcance de baú, proteção de drop e blocos portáteis |

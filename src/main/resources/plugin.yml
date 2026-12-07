@@ -1,5 +1,5 @@
 name: WonderUtils
-version: 1.3.0
+version: 1.0.0
 main: br.wonder.utils.WonderUtils
 api-version: '1.21'
 description: Utilidades do servidor (Click Through, alcance de baú e proteção de drop).
