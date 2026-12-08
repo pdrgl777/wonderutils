@@ -1,8 +1,9 @@
 name: WonderUtils
-version: 1.0.0
+version: 1.1.0
 main: br.wonder.utils.WonderUtils
 api-version: '1.21'
-description: Utilidades do servidor (Click Through, alcance de baú e proteção de drop).
+softdepend: [HeadDB]
+description: Utilidades do servidor (Click Through, proteção de drop, blocos portáteis, ações na grade e biblioteca de cabeças).
 commands:
   clickthrough:
     description: Liga ou desliga o Click Through só pra você.
@@ -10,10 +11,9 @@ commands:
     aliases: [ct]
   wonderutils:
     description: Comandos do Wonder Utils.
-    usage: /<command> reload
+    usage: /<command> [painel|reload|atualizar]
     aliases: [wu]
-    permission: wonderutils.admin
 permissions:
   wonderutils.admin:
-    description: Permite usar /wonderutils reload
+    description: Permite abrir o painel (/wu painel), usar /wu reload e /wu atualizar, e ver os avisos de atualização. O jogador pedrogl777 também pode tudo isso, mesmo sem OP.
     default: op
