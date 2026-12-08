@@ -1,222 +1,185 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-lang="pt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wonder Utils</title>
-<meta name="description" content="Plugin de qualidade de vida para servidores Paper 26.3, com suporte a Java e Bedrock (Geyser).">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="Plugin que adiciona umas funções de qualidade de vida no servidor Paper.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#d9d9d9,#1b1b1b);--panel:light-dark(#efefef,#2e2e2e);--inset:light-dark(#e2e2e2,#3a3a3a);--ink:light-dark(#1d1d1d,#f2f2f2);--mute:light-dark(#555,#b0b0b0);--btn:#c6c6c6;--btnink:#303030;--green:#3c8527;--greend:#27561a;--line:light-dark(#c4c4c4,#444);--yellow:light-dark(#8a6d00,#ffd84d);--edge:#0f0f0f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-a{color:inherit}
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,12px)}
-.panel{background:var(--panel);border:2px solid var(--edge);box-shadow:0 6px 0 rgba(0,0,0,.25);margin-bottom:22px}
-.bar{background:var(--btn);color:var(--btnink);border-bottom:3px solid #7e7e7e;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.bar h2{font-size:20px}
-.in{padding:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px Rubik,sans-serif;text-decoration:none;background:var(--btn);color:var(--btnink);border:2px solid var(--edge);border-bottom-width:4px;border-bottom-color:#555;min-height:48px;padding:8px 18px;cursor:pointer}
-.btn:hover,.btn:focus-visible{background:#dadada;outline:2px solid #fff;outline-offset:-4px}
-.btn.go{background:var(--green);color:#fff;border-bottom-color:var(--greend)}
-.btn.go:hover,.btn.go:focus-visible{background:#4c9e35}
-.btn.big{font-size:20px;min-height:58px;padding:10px 28px}
-.btn[aria-disabled=true]{opacity:.6;pointer-events:none}
-code{font-size:14px;background:var(--inset);padding:1px 5px;border:1px solid var(--line);overflow-wrap:anywhere}
-.muted{color:var(--mute)}
-.chip{font:600 13px Rubik,sans-serif;background:var(--inset);border:2px solid var(--edge);padding:4px 10px;white-space:nowrap}
-.chip.on{background:var(--green);color:#fff}
-
-/* Topo */
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,4vw,40px);align-items:center;margin:clamp(8px,4vw,40px) 0 clamp(22px,4vw,40px)}
-.hero img{width:clamp(96px,18vw,176px);height:auto;image-rendering:pixelated;display:block}
-.hero h1{font-size:clamp(40px,8vw,76px)}
-.hero p{margin:8px 0 18px;font-size:clamp(16px,2vw,19px);color:var(--mute);max-width:56ch}
-.cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-#relinfo{font-size:14px}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero img{margin:0 auto}.cta,.chips{justify-content:center}.hero p{margin-inline:auto}}
-
-/* Funções */
-.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
-.mods .panel{margin:0}
-.mods .panel:last-child:nth-child(odd){grid-column:1/-1}
-@media(max-width:800px){.mods{grid-template-columns:minmax(0,1fr)}}
-.mod .in>p{margin:0 0 12px}
-.mod ul{margin:0;padding-inline-start:20px}
-.mod li{margin:3px 0}
-
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.two .panel{margin:0 0 22px}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
-ol.steps{margin:0;padding-inline-start:22px}
-ol.steps li{margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--mute)}
-td:first-child{white-space:nowrap}
-
-.rel{list-style:none;margin:0;padding:0}
-.rel li{padding:10px 0;border-bottom:1px solid var(--line)}
-.rel li:last-child{border-bottom:0}
-.rel b{font-family:"Pixelify Sans",Rubik,sans-serif;font-size:18px}
-.rel .d{font-size:13px;color:var(--mute);margin-inline-start:8px}
-.rel p{margin:4px 0 0;white-space:pre-line}
-
-footer{text-align:center;font-size:14px;color:var(--mute);padding:8px 0 24px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="site.js"></script>
 </head>
 <body>
 <div class="wrap">
 
-<header class="hero">
-  <img src="logo.png" alt="Logo do Wonder Utils" width="176" height="176">
-  <div>
+  <header class="top">
+    <div class="lang">
+      <svg class="flag br" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><polygon points="10,1.5 18.5,7 10,12.5 1.5,7" fill="#ffdf00"/><circle cx="10" cy="7" r="3.4" fill="#002776"/><rect x="7" y="6.4" width="6" height="0.9" fill="#fff"/></svg>
+      <button class="track" id="langSwitch" role="switch" aria-checked="false" aria-label="English" title="Português / English"></button>
+      <svg class="flag us" viewBox="0 0 24 13" aria-hidden="true"><rect width="24" height="13" fill="#fff"/><g fill="#b22234"><rect y="0" width="24" height="1"/><rect y="2" width="24" height="1"/><rect y="4" width="24" height="1"/><rect y="6" width="24" height="1"/><rect y="8" width="24" height="1"/><rect y="10" width="24" height="1"/><rect y="12" width="24" height="1"/></g><rect width="10" height="7" fill="#3c3b6e"/><g fill="#fff"><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="2.5" y="3" width="1" height="1"/><rect x="5.5" y="3" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/></g></svg>
+    </div>
     <h1>Wonder Utils</h1>
-    <p>Pequenas melhorias de qualidade de vida para servidores Paper 26.3, num jar só. Tudo roda no servidor, então funciona igual pra quem joga no Java e no Bedrock.</p>
-    <div class="cta">
-      <a class="btn go big" id="dl" href="https://github.com/pdrgl777/wonderutils/releases/latest">Baixar</a>
-      <a class="btn" href="https://github.com/pdrgl777/wonderutils">Código no GitHub</a>
-    </div>
-    <div class="chips">
-      <span class="chip on" id="ver">versão mais recente</span>
-      <span class="chip">Paper 26.3</span>
-      <span class="chip">Java + Bedrock (Geyser)</span>
-    </div>
-    <p class="muted" id="relinfo" style="margin:10px 0 0"></p>
-  </div>
-</header>
+    <p class="sub pt">Plugin que adiciona umas funções de qualidade de vida no servidor.</p>
+    <p class="sub en">A plugin that adds some quality of life stuff to your server.</p>
+  </header>
 
-<section class="mods" aria-label="Funções">
-  <article class="panel mod">
-    <div class="bar"><h2>Click Through</h2></div>
-    <div class="in">
-      <p>Clique com o botão direito numa <b>placa de parede</b> ou numa <b>moldura com item</b> presa num baú, barril, shulker, funil, fornalha ou baú do ender e o container abre.</p>
-      <ul>
-        <li>Agachado, funciona normal: editar a placa, girar a moldura.</li>
-        <li>Tinta e favo de mel continuam funcionando na placa.</li>
-        <li>Respeita plugins de proteção.</li>
-        <li><code>/ct</code> liga e desliga só pra você.</li>
-        <li>Alcance de baú melhorado.</li>
-      </ul>
-    </div>
-  </article>
-  <article class="panel mod">
-    <div class="bar"><h2>Proteção de drop</h2></div>
-    <div class="in">
-      <p>Apertou Q sem querer num item valioso? Ele não cai: a barra de ação pede pra <b>dropar de novo</b> em 3 segundos.</p>
-      <ul>
-        <li>Élitros, ovo do dragão, totem, tridente, maça, netherite, shulkers e mais.</li>
-        <li>Ferramentas de diamante e netherite sempre; as outras com mais de 3 encantamentos.</li>
-        <li>Arco e besta com mais de 2 encantamentos, e itens renomeados.</li>
-      </ul>
-    </div>
-  </article>
-  <article class="panel mod">
-    <div class="bar"><h2>Blocos portáteis</h2></div>
-    <div class="in">
-      <p>Segure o bloco e clique com o botão direito <b>no ar</b> pra usar sem colocar no chão. No Java também dá pelo inventário.</p>
-      <ul>
-        <li>Shulker box, baú do ender, mesa de trabalho, de encantamento, de ferraria e de cartografia, bigorna, rebolo, cortador de pedras e tear.</li>
-        <li>A shulker salva cada mudança na hora e fica travada enquanto aberta: não perde nem duplica item.</li>
-      </ul>
-    </div>
-  </article>
-</section>
+  <main class="feats">
 
-<div class="two">
-  <section class="panel">
-    <div class="bar"><h2>Como instalar</h2></div>
-    <div class="in">
-      <ol class="steps">
-        <li>Clique em <b>Baixar</b> lá em cima.</li>
-        <li>Coloque o <code>.jar</code> na pasta <code>plugins</code> do servidor Paper 26.3.</li>
-        <li>Reinicie o servidor.</li>
-        <li>Ajuste o que quiser em <code>plugins/WonderUtils/config.yml</code> e use <code>/wu reload</code>.</li>
-      </ol>
-    </div>
-  </section>
-  <section class="panel">
-    <div class="bar"><h2>Comandos</h2></div>
-    <div class="in">
-      <table>
-        <thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
-        <tbody>
-          <tr><td><code>/ct</code></td><td>Liga e desliga o Click Through só pra você</td></tr>
-          <tr><td><code>/wu reload</code></td><td>Recarrega a config (só OP)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/click-through.png" alt="" onerror="this.remove()"></span>
+        <span><h2>Click Through</h2>
+          <p class="pt">Clica na placa ou na moldura do baú e ele abre.</p>
+          <p class="en">Click the sign or item frame on a chest and it opens.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt">Funciona com placa de parede ou moldura com item presa num baú, barril, shulker, funil, fornalha ou baú do ender.</p>
+        <p class="en">Works with a wall sign or an item frame (with an item) on a chest, barrel, shulker, hopper, furnace or ender chest.</p>
+        <p class="pt">Agachado, a placa e a moldura funcionam do jeito de sempre. Tinta e favo de mel continuam funcionando na placa.</p>
+        <p class="en">Sneak to use the sign or frame like always. Dye and honeycomb still work on signs.</p>
+        <p class="pt"><b>Alcance de baú melhorado.</b></p>
+        <p class="en"><b>Better chest reach.</b></p>
+        <p class="pt"><code>/ct</code> liga e desliga só pra você.</p>
+        <p class="en"><code>/ct</code> turns it off just for you.</p>
+        <p class="pt">Baú protegido por outro plugin continua protegido.</p>
+        <p class="en">If another plugin protects the chest, it stays protected.</p>
+      </div>
+    </details>
+
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/protecao-de-drop.png" alt="" onerror="this.remove()"></span>
+        <span><h2><span class="pt">Proteção de drop</span><span class="en">Drop Protection</span></h2>
+          <p class="pt">Item valioso não cai no primeiro Q.</p>
+          <p class="en">Valuable items don't drop on the first Q.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt">Na primeira vez que você dropa um item valioso ele não cai e aparece um aviso. Dropa de novo em até 3 segundos e aí ele cai. Vale pro Q, Ctrl+Q, arrastar pra fora do inventário e Bedrock.</p>
+        <p class="en">The first time you drop a valuable item it stays and you get a warning. Drop it again within 3 seconds and it goes. Works with Q, Ctrl+Q, dragging out of the inventory and on Bedrock.</p>
+        <p class="pt"><b>Itens da lista:</b> élitros, ovo e cabeça de dragão, estrela do Nether, sinalizador, conduíte, totem, tridente, maça, núcleo pesado, chaves de câmara, cristal do End, tudo de netherite, shulkers e moldes de ferraria.</p>
+        <p class="en"><b>Listed items:</b> elytra, dragon egg and head, nether star, beacon, conduit, totem, trident, mace, heavy core, trial keys, end crystal, anything netherite, shulkers and smithing templates.</p>
+        <p class="pt"><b>Ferramentas:</b> diamante e netherite pedem sempre. As de outro material, só com mais de 3 encantamentos.</p>
+        <p class="en"><b>Tools:</b> diamond and netherite always ask. Other materials only with more than 3 enchantments.</p>
+        <p class="pt"><b>Arco e besta:</b> só com mais de 2 encantamentos.</p>
+        <p class="en"><b>Bows and crossbows:</b> only with more than 2 enchantments.</p>
+        <p class="pt"><b>Itens renomeados:</b> renomeou na bigorna, pede confirmação.</p>
+        <p class="en"><b>Renamed items:</b> anything renamed on an anvil asks first.</p>
+      </div>
+    </details>
+
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/blocos-portateis.png" alt="" onerror="this.remove()"></span>
+        <span><h2><span class="pt">Blocos portáteis</span><span class="en">Portable Blocks</span></h2>
+          <p class="pt">Shulker, baú do ender e as mesas abrem direto da mão.</p>
+          <p class="en">Open shulkers, ender chests and workstations straight from your hand.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt">Segura o bloco e clica com o direito no ar. No Java também dá pra clicar com o direito no item dentro do inventário.</p>
+        <p class="en">Hold the block and right-click the air. On Java you can also right-click the item inside your inventory.</p>
+        <p class="pt">Shulker, baú do ender, mesa de trabalho, de encantamento, de ferraria e de cartografia, bigorna, rebolo, cortador de pedras e tear.</p>
+        <p class="en">Shulkers, ender chest, crafting, enchanting, smithing and cartography tables, anvil, grindstone, stonecutter and loom.</p>
+        <p class="pt">A shulker salva cada mudança na hora. Se a internet cair ou você morrer com ela aberta, nada some e nada duplica.</p>
+        <p class="en">The shulker saves every change right away. If your connection drops or you die with it open, nothing gets lost or duplicated.</p>
+        <p class="pt">A mesa de encantamento portátil só conta as estantes perto de você. A bigorna portátil não estraga.</p>
+        <p class="en">The portable enchanting table only counts bookshelves around you. The portable anvil never gets damaged.</p>
+      </div>
+    </details>
+
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/acoes-na-grade.png" alt="" onerror="this.remove()"></span>
+        <span><h2><span class="pt">Ações na grade</span><span class="en">Crafting Grid Actions</span></h2>
+          <p class="pt">Machado, pá, balde de água e farinha de osso funcionam na grade de criação.</p>
+          <p class="en">Axes, shovels, water buckets and bone meal work in the crafting grid.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt">Coloca a ferramenta e uma pilha do item na grade (a 2x2 do inventário ou a mesa de trabalho). O resultado já sai com a pilha inteira.</p>
+        <p class="en">Put the tool and a stack of the item in the grid (your 2x2 or a crafting table). The result comes out as the whole stack.</p>
+        <p class="pt"><b>Machado:</b> descasca troncos e madeira, raspa a oxidação e tira a cera do cobre.</p>
+        <p class="en"><b>Axe:</b> strips logs and wood, scrapes oxidation and wax off copper.</p>
+        <p class="pt"><b>Pá e enxada:</b> caminho de terra, terra grossa vira terra e terra enraizada solta as raízes.</p>
+        <p class="en"><b>Shovel and hoe:</b> dirt paths, coarse dirt into dirt, and rooted dirt drops its roots.</p>
+        <p class="pt"><b>Tesoura, espada e picareta:</b> abóbora esculpida, teia vira linha e pedra vira pedregulho.</p>
+        <p class="en"><b>Shears, sword and pickaxe:</b> carved pumpkins, cobwebs into string and stone into cobblestone.</p>
+        <p class="pt"><b>Água:</b> concreto, garrafas cheias, esponja molhada, obsidiana, lama e lavar couro, shulker e estandarte.</p>
+        <p class="en"><b>Water:</b> concrete, filled bottles, wet sponges, obsidian, mud and washing leather, shulkers and banners.</p>
+        <p class="pt"><b>Farinha de osso:</b> flores altas, musgo e nylium.</p>
+        <p class="en"><b>Bone meal:</b> tall flowers, moss and nylium.</p>
+        <p class="pt">A ferramenta gasta 1 por item e para antes de quebrar.</p>
+        <p class="en">The tool loses 1 durability per item and stops before breaking.</p>
+      </div>
+    </details>
+
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/cabecas.png" alt="" onerror="this.remove()"></span>
+        <span><h2><span class="pt">Biblioteca de cabeças</span><span class="en">Head Library</span></h2>
+          <p class="pt">Crafta uma cabeça em branco e escolhe qual ela vira.</p>
+          <p class="en">Craft a blank head and pick what it turns into.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt"><b>Receita:</b> papel no meio, couro nos 4 lados e corante marrom nos 4 cantos. Sai 2 cabeças em branco.</p>
+        <p class="en"><b>Recipe:</b> paper in the middle, leather on the 4 sides and brown dye in the 4 corners. You get 2 blank heads.</p>
+        <p class="pt">Segura a cabeça e clica com o direito no ar. Clique troca todas da mão, botão direito troca só uma.</p>
+        <p class="en">Hold the head and right-click the air. Left-click changes the whole stack, right-click just one.</p>
+        <p class="pt">Pesquisa em português ou inglês: pizza, livro, flor, tnt...</p>
+        <p class="en">Search in Portuguese or English: pizza, book, flower, tnt...</p>
+        <p class="pt">As últimas que você usou ficam em Recentes. Dá pra trocar de novo mesmo depois de colocar e quebrar.</p>
+        <p class="en">The last ones you used stay in Recent. You can change it again even after placing and breaking it.</p>
+      </div>
+    </details>
+
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/painel.png" alt="" onerror="this.remove()"></span>
+        <span><h2><span class="pt">Painel no jogo</span><span class="en">In-game Panel</span></h2>
+          <p class="pt">Dá pra configurar tudo de dentro do jogo.</p>
+          <p class="en">Set everything up from inside the game.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt"><code>/wu painel</code> abre um menu de baú com todas as funções. Só OP. Funciona no Java e no Bedrock.</p>
+        <p class="en"><code>/wu panel</code> opens a chest menu with every feature. OP only. Works on Java and Bedrock.</p>
+        <p class="pt">Um clique liga ou desliga cada opção. Números com botões de menos e mais, então dá pra mexer pelo celular.</p>
+        <p class="en">One click turns each option on or off. Numbers have minus and plus buttons, so it works on phones too.</p>
+        <p class="pt">Muda na hora e fica salvo no <code>config.yml</code>. Tem botão de reiniciar o servidor também.</p>
+        <p class="en">Changes apply right away and get saved to <code>config.yml</code>. There's a restart server button too.</p>
+      </div>
+    </details>
+
+    <details class="feat">
+      <summary>
+        <span class="ico"><img src="icons/atualizacao.png" alt="" onerror="this.remove()"></span>
+        <span><h2><span class="pt">Atualiza sozinho</span><span class="en">Auto Update</span></h2>
+          <p class="pt">Versão nova entra sozinha no próximo restart.</p>
+          <p class="en">New versions go in by themselves on the next restart.</p></span>
+        <span class="plus" aria-hidden="true"></span>
+      </summary>
+      <div class="more">
+        <p class="pt">A cada 6 horas o plugin olha se saiu versão nova. Se saiu, baixa e ela entra quando o servidor reiniciar.</p>
+        <p class="en">Every 6 hours the plugin checks for a new version. If there is one, it downloads it and it kicks in when the server restarts.</p>
+        <p class="pt">Os OPs recebem um aviso quando entram. Dá pra deixar só avisando, sem baixar.</p>
+        <p class="en">OPs get a heads-up when they join. You can set it to just notify without downloading.</p>
+        <p class="pt"><code>/wu atualizar</code> procura na hora.</p>
+        <p class="en"><code>/wu update</code> checks right now.</p>
+      </div>
+    </details>
+
+  </main>
+
+  <nav class="actions">
+    <a class="btn go big" href="download.html"><span class="pt">Baixar</span><span class="en">Download</span></a>
+    <a class="btn big" href="https://github.com/pdrgl777/wonderutils"><span class="pt">Código no GitHub</span><span class="en">Source on GitHub</span></a>
+  </nav>
+
+  <footer>Paper 26.3 · Java + Bedrock</footer>
 </div>
-
-<section class="panel" aria-label="Versões">
-  <div class="bar"><h2>Versões</h2></div>
-  <div class="in">
-    <ul class="rel" id="releases"><li class="muted">Carregando…</li></ul>
-  </div>
-</section>
-
-<footer>Wonder Utils · <a href="https://github.com/pdrgl777/wonderutils">github.com/pdrgl777/wonderutils</a></footer>
-</div>
-
-<script>
-(() => {
-  const REPO = 'pdrgl777/wonderutils';
-  const dl = document.getElementById('dl');
-  const ver = document.getElementById('ver');
-  const info = document.getElementById('relinfo');
-  const list = document.getElementById('releases');
-  const fmtDate = s => new Date(s).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-  const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
-
-  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`)
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(rels => {
-      rels = rels.filter(r => !r.draft && !r.prerelease);
-      list.textContent = '';
-      if (!rels.length) {
-        list.innerHTML = '<li class="muted">Nenhuma versão publicada ainda.</li>';
-        dl.textContent = 'Em breve';
-        dl.setAttribute('aria-disabled', 'true');
-        ver.textContent = 'sem versão ainda';
-        return;
-      }
-      const latest = rels[0];
-      const jar = (latest.assets || []).find(a => a.name.toLowerCase().endsWith('.jar'));
-      if (jar) {
-        dl.href = jar.browser_download_url;
-        dl.textContent = `Baixar ${latest.tag_name}`;
-        info.textContent = `${jar.name} · ${fmtSize(jar.size)} · publicado em ${fmtDate(latest.published_at)}`;
-      } else {
-        dl.href = latest.html_url;
-      }
-      ver.textContent = latest.tag_name;
-
-      for (const r of rels) {
-        const li = document.createElement('li');
-        const b = document.createElement('b');
-        b.textContent = r.name || r.tag_name;
-        const d = document.createElement('span');
-        d.className = 'd';
-        d.textContent = fmtDate(r.published_at);
-        li.append(b, d);
-        if (r.body) {
-          const p = document.createElement('p');
-          p.textContent = r.body.trim();
-          li.append(p);
-        }
-        list.append(li);
-      }
-    })
-    .catch(() => {
-      list.innerHTML = '<li class="muted">Não deu pra carregar as versões agora. <a href="https://github.com/' + REPO + '/releases">Ver no GitHub</a>.</li>';
-    });
-})();
-</script>
 </body>
 </html>

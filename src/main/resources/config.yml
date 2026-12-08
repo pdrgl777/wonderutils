@@ -1,5 +1,6 @@
 # Wonder Utils
-# Depois de mudar algo aqui, use /wonderutils reload (ou /wu reload).
+# Dá pra mudar tudo isso dentro do jogo com /wu painel (só OP).
+# Se editar este arquivo à mão, use /wu reload depois.
 
 # Clicar com o botão direito numa placa de parede ou numa moldura (com item) presa
 # num baú, barril, shulker etc. abre o baú. Agachado = comportamento normal.
@@ -84,3 +85,81 @@ protecao-de-drop:
     - NETHERITE_*
     - "*SHULKER_BOX"
     - "*_SMITHING_TEMPLATE"
+
+# Ações que no mundo são "físicas" feitas direto na grade de criação
+# (a 2x2 do inventário ou a mesa de trabalho). Coloque a ferramenta (ou o balde,
+# a garrafa, a farinha de osso) e uma pilha do item: o resultado mostra a pilha
+# inteira convertida. A ferramenta fica na grade, perde 1 de durabilidade por
+# item e para antes de quebrar.
+acoes-na-grade:
+  ativado: true
+  # Quantos itens são convertidos num clique só (máximo 64)
+  maximo-por-vez: 64
+  # Quantos blocos 1 farinha de osso transforma em musgo ou nylium (máximo 16)
+  blocos-por-farinha: 8
+  acoes:
+    # Machado: troncos, madeira, caules, hifas e bloco de bambu viram descascados
+    descascar-madeira: true
+    # Machado: cobre oxidado volta um estágio
+    raspar-cobre: true
+    # Machado: cobre encerado perde a cera
+    tirar-cera: true
+    # Pá: grama, terra, terra grossa, podzol, micélio e terra enraizada viram caminho de terra
+    caminho-de-terra: true
+    # Enxada: terra grossa vira terra
+    terra-grossa: true
+    # Enxada: terra enraizada vira terra e solta raízes pendentes
+    terra-enraizada: true
+    # Tesoura: abóbora vira abóbora esculpida e solta 4 sementes
+    esculpir-abobora: true
+    # Espada: teia vira linha
+    teia-em-linha: true
+    # Picareta: pedra vira pedregulho, pedra-funda vira pedra-funda pedregulhosa
+    quebrar-pedra: true
+    # Balde de água + pó de concreto = concreto (o balde não gasta)
+    concreto: true
+    # Balde de água + garrafas vazias = 3 garrafas de água (o balde esvazia)
+    encher-garrafas: true
+    # Balde de água + esponja = esponja molhada (o balde esvazia)
+    molhar-esponja: true
+    # Balde de lava + balde de água = obsidiana (a lava esvazia, a água fica)
+    obsidiana: true
+    # Garrafa de água + terra = lama (1 por garrafa)
+    lama: true
+    # Garrafa de água tira a cor do couro e da shulker, e a última estampa do estandarte
+    lavar-itens: true
+    # Farinha de osso + girassol, lilás, roseira ou peônia = 1 flor a mais por farinha
+    duplicar-flores: true
+    # Farinha de osso + bloco de musgo + pedra ou terra = musgo (o musgo não gasta)
+    espalhar-musgo: true
+    # Farinha de osso + nylium + netherrack = nylium (o nylium não gasta)
+    espalhar-nylium: true
+
+# Biblioteca de cabeças: crafta uma cabeça em branco e usa no ar (botão direito) pra escolher
+# qual cabeça ela vira. As cabeças vêm do plugin HeadDB, que precisa estar no servidor.
+biblioteca-de-cabecas:
+  ativado: true
+  # Receita: papel no meio, couro nos 4 lados e corante marrom nos 4 cantos
+  receita: true
+  # Quantas cabeças em branco saem de uma receita
+  cabecas-por-receita: 2
+  # Quantas cabeças aparecem em "Recentes"
+  recentes: 18
+  # A pesquisa aceita português: o texto é traduzido pro inglês antes de procurar.
+  # As traduções ficam salvas em traducoes.txt, então cada palavra só é traduzida uma vez.
+  traducao:
+    ativado: true
+    # MyMemory (grátis) traduz ~5 mil caracteres por dia; com um e-mail aqui o limite vai pra ~50 mil
+    email: ''
+    # Se preencher, usa o DeepL (chave da API grátis termina em :fx) e só cai no MyMemory se o DeepL falhar
+    deepl-chave: ''
+
+# Atualização automática: olha o último release no GitHub (pdrgl777/wonderutils). Se for mais novo,
+# baixa o jar pra plugins/update e ele entra sozinho quando o servidor reiniciar.
+# Pre-releases são ignorados.
+atualizacao:
+  ativado: true
+  # false = só avisa no console e pros OPs, sem baixar
+  baixar-sozinho: true
+  # De quantas em quantas horas olha o GitHub (também olha 30 segundos depois de ligar)
+  checar-a-cada-horas: 6
