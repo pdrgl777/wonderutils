@@ -27,6 +27,16 @@ public final class WonderUtils extends JavaPlugin implements TabExecutor {
     private PortableModule portable;
     private CraftActionsModule craftActions;
     private HeadsModule heads;
+    private AlarmModule alarms;
+    private ExtraRecipesModule recipes;
+    private TweaksModule tweaks;
+    private Locator locator;
+    private GravesModule graves;
+    private ReviveModule revive;
+    private FarmTweaksModule farm;
+    private PortalsModule portals;
+    private ChunkLoaderModule loaders;
+    private CarryModule carry;
     private UpdaterModule updater;
     private PanelModule panel;
     private BukkitTask pendingSave;
@@ -41,6 +51,16 @@ public final class WonderUtils extends JavaPlugin implements TabExecutor {
         portable = new PortableModule(this);
         craftActions = new CraftActionsModule(this);
         heads = new HeadsModule(this);
+        alarms = new AlarmModule(this);
+        recipes = new ExtraRecipesModule(this);
+        tweaks = new TweaksModule(this);
+        locator = new Locator(this);
+        graves = new GravesModule(this, locator);
+        revive = new ReviveModule(this);
+        farm = new FarmTweaksModule(this, locator);
+        portals = new PortalsModule(this);
+        loaders = new ChunkLoaderModule(this, locator);
+        carry = new CarryModule(this);
         updater = new UpdaterModule(this);
         panel = new PanelModule(this);
         getServer().getPluginManager().registerEvents(clickThrough, this);
@@ -48,12 +68,37 @@ public final class WonderUtils extends JavaPlugin implements TabExecutor {
         getServer().getPluginManager().registerEvents(portable, this);
         getServer().getPluginManager().registerEvents(craftActions, this);
         getServer().getPluginManager().registerEvents(heads, this);
+        getServer().getPluginManager().registerEvents(alarms, this);
+        getServer().getPluginManager().registerEvents(recipes, this);
+        getServer().getPluginManager().registerEvents(tweaks, this);
+        getServer().getPluginManager().registerEvents(locator, this);
+        getServer().getPluginManager().registerEvents(graves, this);
+        getServer().getPluginManager().registerEvents(revive, this);
+        getServer().getPluginManager().registerEvents(farm, this);
+        getServer().getPluginManager().registerEvents(portals, this);
+        getServer().getPluginManager().registerEvents(loaders, this);
+        getServer().getPluginManager().registerEvents(carry, this);
         getServer().getPluginManager().registerEvents(updater, this);
         getServer().getPluginManager().registerEvents(panel, this);
         loadSettings();
 
         PluginCommand ct = getCommand("clickthrough");
         if (ct != null) ct.setExecutor(clickThrough);
+        PluginCommand al = getCommand("alarmes");
+        if (al != null) {
+            al.setExecutor(alarms);
+            al.setTabCompleter(alarms);
+        }
+        PluginCommand ld = getCommand("loaders");
+        if (ld != null) {
+            ld.setExecutor(loaders);
+            ld.setTabCompleter(loaders);
+        }
+        PluginCommand tb = getCommand("tumbas");
+        if (tb != null) {
+            tb.setExecutor(graves);
+            tb.setTabCompleter(graves);
+        }
         PluginCommand main = getCommand("wonderutils");
         if (main != null) {
             main.setExecutor(this);
@@ -67,6 +112,14 @@ public final class WonderUtils extends JavaPlugin implements TabExecutor {
         if (chestReach != null) chestReach.stop();
         if (portable != null) portable.closeAll();
         if (heads != null) heads.stop();
+        if (alarms != null) alarms.stop();
+        if (recipes != null) recipes.stop();
+        if (revive != null) revive.stop();
+        if (farm != null) farm.stop();
+        if (loaders != null) loaders.stop();
+        if (carry != null) carry.stop();
+        if (graves != null) graves.stop();
+        if (locator != null) locator.stopAll();
         if (updater != null) updater.stop();
         flushSave();
     }
@@ -144,6 +197,82 @@ public final class WonderUtils extends JavaPlugin implements TabExecutor {
             c.getBoolean(h + "traducao.ativado", true),
             c.getString(h + "traducao.email", ""),
             c.getString(h + "traducao.deepl-chave", ""));
+
+        String sa = "sensor-de-alarme.";
+        alarms.configure(
+            c.getBoolean(sa + "ativado", true),
+            c.getBoolean(sa + "receita", true),
+            Math.max(0, Math.min(100, c.getInt(sa + "limite-por-jogador", 5))),
+            Math.max(5, Math.min(600, c.getInt(sa + "intervalo-da-visita", 30))),
+            Math.max(10, Math.min(500, c.getInt(sa + "visitas-por-alarme", 100))),
+            Math.max(8, Math.min(256, c.getInt(sa + "raio-localizar", 80))),
+            c.getString(sa + "fuso-horario", "America/Sao_Paulo"));
+
+        String re = "receitas-extras.";
+        recipes.configure(c.getBoolean(re + "ativado", true), new ExtraRecipesModule.Options(
+            c.getBoolean(re + "cortador.madeira", true),
+            c.getBoolean(re + "cortador.pedra", true),
+            c.getBoolean(re + "cortador.cobre", true),
+            c.getBoolean(re + "cortador.reciclar", true),
+            c.getBoolean(re + "cortador.cascalho", true),
+            c.getBoolean(re + "cortador.la", true),
+            c.getBoolean(re + "grama-com-semente", true),
+            c.getBoolean(re + "couro-de-carne-podre", true),
+            c.getBoolean(re + "moldura-invisivel", true),
+            c.getBoolean(re + "linha-de-la", true),
+            c.getBoolean(re + "verruga-do-nether", true),
+            c.getBoolean(re + "gelo", true),
+            c.getBoolean(re + "cascalho-de-silex", true),
+            c.getBoolean(re + "de-volta-pra-bloco", true)));
+
+        String aj = "ajustes.";
+        tweaks.configure(
+            c.getBoolean(aj + "ativado", true),
+            c.getBoolean(aj + "cabecas-guardam-descricao", true),
+            c.getBoolean(aj + "musgo-com-vida", true),
+            c.getBoolean(aj + "xp-direto", true),
+            Math.max(2, Math.min(64, c.getInt(aj + "xp-direto-raio", 16))));
+        farm.configure(
+            c.getBoolean(aj + "ativado", true),
+            c.getBoolean(aj + "cascas-de-shulker", true),
+            c.getBoolean(aj + "folhas-caem-rapido", true),
+            c.getBoolean(aj + "colheita-com-enxada", true),
+            c.getBoolean(aj + "bloco-do-aldeao", true),
+            c.getBoolean(aj + "xp-em-frasco", true));
+
+        String pn = "portais-livres.";
+        portals.configure(
+            c.getBoolean(pn + "ativado", true),
+            Math.max(1, Math.min(4096, c.getInt(pn + "tamanho-maximo", 441))),
+            c.getBoolean(pn + "obsidiana-chorona", false));
+
+        String cc = "carregadores-de-chunk.";
+        loaders.configure(
+            c.getBoolean(cc + "ativado", true),
+            Math.max(0, Math.min(100, c.getInt(cc + "limite-por-jogador", 2))));
+
+        String cb = "carregar-bau.";
+        carry.configure(
+            c.getBoolean(cb + "ativado", true),
+            Math.max(1, Math.min(5, c.getInt(cb + "lentidao", 3))),
+            c.getBoolean(cb + "bau-de-cobre", true));
+
+        String rv = "reviver.";
+        revive.configure(
+            c.getBoolean(rv + "ativado", true),
+            Math.max(5, Math.min(300, c.getInt(rv + "tempo-caido", 30))),
+            Math.max(1, Math.min(30, c.getInt(rv + "tempo-pra-levantar", 5))),
+            Math.max(1, Math.min(30, c.getInt(rv + "tempo-pra-desistir", 3))),
+            Math.max(1, Math.min(20, c.getInt(rv + "vida-ao-levantar", 10))),
+            Math.max(1, Math.min(10, c.getInt(rv + "coracoes-caido", 3))));
+
+        String tu = "tumbas.";
+        graves.configure(
+            c.getBoolean(tu + "ativado", true),
+            Math.max(1, Math.min(100, c.getInt(tu + "limite-por-jogador", 6))),
+            Math.max(1, Math.min(1440, c.getInt(tu + "minutos-pra-sumir", 45))),
+            Math.max(0, Math.min(60, c.getInt(tu + "minutos-por-explosao", 5))),
+            Math.max(1, Math.min(41, c.getInt(tu + "minimo-de-itens", 3))));
 
         updater.configure(
             c.getBoolean("atualizacao.ativado", true),

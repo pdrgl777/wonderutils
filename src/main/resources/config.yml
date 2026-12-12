@@ -154,6 +154,143 @@ biblioteca-de-cabecas:
     # Se preencher, usa o DeepL (chave da API grátis termina em :fx) e só cai no MyMemory se o DeepL falhar
     deepl-chave: ''
 
+# Sensor de alarme: sensor calibrado + 4 fragmentos de eco + 4 redstone. Renomeia na bigorna e coloca.
+# Ele anota quem passou perto (e o que fez), sem barulho, sem redstone e sem avisar ninguém.
+# O dono lê o registro agachando e clicando nele com a mão vazia. /alarmes lista os alarmes.
+# Quebrado por outra pessoa, o dono recebe um aviso.
+sensor-de-alarme:
+  ativado: true
+  receita: true
+  # Quantos alarmes cada jogador pode ter colocados (pra um jogador só: /alarmes limite <jogador> <número>)
+  limite-por-jogador: 5
+  # Ações do mesmo jogador com menos que isso (segundos) de intervalo viram uma visita só no livro
+  intervalo-da-visita: 30
+  # Quantas visitas cada alarme guarda (as mais antigas saem)
+  visitas-por-alarme: 100
+  # Até quantos blocos (na horizontal) o botão Localizar do /alarmes funciona
+  raio-localizar: 80
+  # Fuso das datas e horas do livro
+  fuso-horario: America/Sao_Paulo
+
+# Receitas extras
+receitas-extras:
+  ativado: true
+  # Cortador de pedras
+  cortador:
+    # Tronco, madeira e tábuas viram escada, laje, cerca, porteira, porta, alçapão, botão, placa e prateleira
+    madeira: true
+    # Pedra vira pedregulho (e derivados), ardósia vira pedregulho de ardósia (e derivados),
+    # polido volta pro normal e musgoso volta pro comum
+    pedra: true
+    # Bloco de cobre vira grades, correntes, portas, alçapões e para-raios (todas as oxidações, com e sem cera)
+    cobre: true
+    # Escada, porta, alçapão, cerca e porteira viram outras peças
+    reciclar: true
+    # Pedra e pedregulho viram cascalho; cascalho vira sílex
+    cascalho: true
+    # Lã vira laje (2), escada, tapete (2) e almofada da mesma cor
+    la: true
+  # Terra + semente de trigo na mesa de trabalho = bloco de grama
+  grama-com-semente: true
+  # Carne podre no defumador (só no defumador) vira couro
+  couro-de-carne-podre: true
+  # 8 molduras (ou molduras brilhantes) em volta de uma poção de invisibilidade = 8 molduras invisíveis.
+  # Com item dentro ela some; vazia ela aparece, pra ninguém perder a moldura na parede.
+  moldura-invisivel: true
+  # 1 lã (qualquer cor) = 4 linhas
+  linha-de-la: true
+  # 1 bloco de verruga do Nether = 9 verrugas
+  verruga-do-nether: true
+  # 1 gelo azul = 9 gelos compactados; 1 gelo compactado = 9 gelos
+  gelo: true
+  # 4 sílex em quadrado (2x2) = 1 cascalho
+  cascalho-de-silex: true
+  # 2 lajes uma em cima da outra = 1 bloco; 4 escadas em quadrado (2x2) = 3 blocos.
+  # Lajes que o jogo já transforma assim (blocos talhados, pilar de púrpura, mosaico de bambu) ficam como estão.
+  de-volta-pra-bloco: true
+
+# Ajustes pequenos
+ajustes:
+  ativado: true
+  # Cabeças colocadas e quebradas mantêm o nome, a descrição e o resto do item
+  cabecas-guardam-descricao: true
+  # Farinha de osso no musgo pode criar líquen brilhante em cima e, se tiver ar embaixo,
+  # flor de esporos ou vinhas da caverna penduradas
+  musgo-com-vida: true
+  # O XP vai direto pro jogador mais perto em vez de virar bolinha (menos lag). O remendo continua funcionando.
+  xp-direto: true
+  # Até quantos blocos de distância o XP vai direto (mais longe que isso, vira bolinha normal)
+  xp-direto-raio: 16
+  # Shulker sempre solta 1 ou 2 cascas (metade das vezes 2; cada nível de Pilhagem soma 10% de chance de vir 2)
+  cascas-de-shulker: true
+  # Quebrou o tronco, as folhas soltas da árvore caem em 1 a 2 segundos (folhas colocadas por jogador nunca caem)
+  folhas-caem-rapido: true
+  # Clique direito com enxada em trigo, cenoura, batata, beterraba ou verruga do Nether MADURA: colhe e replanta.
+  # Cai uma semente a menos (a que foi replantada), gasta 1 de durabilidade e Fortuna funciona.
+  colheita-com-enxada: true
+  # Papel na mão e agachado do lado de um aldeão por 3 segundos mostra o bloco de trabalho dele
+  bloco-do-aldeao: true
+  # Frasco de vidro na mão, agachado, clique direito numa mesa de encantamento:
+  # tira 10 pontos de XP e dá 1 frasco de experiência que devolve 9
+  xp-em-frasco: true
+
+# Portais livres: portal do Nether de qualquer formato. Qualquer moldura fechada acende com isqueiro ou bola de fogo.
+portais-livres:
+  ativado: true
+  # Máximo de blocos de portal (o maior portal normal, 21x21, tem 441)
+  tamanho-maximo: 441
+  # A moldura pode ter obsidiana chorona
+  obsidiana-chorona: false
+
+# Carregadores de chunk: estrela do Nether em cima, magnetita no meio e 3 blocos de redstone (esquerda, direita e
+# embaixo) na mesa de trabalho. Mantém a chunk sempre carregada. Só um por chunk.
+# Só o dono, os OPs e pedrogl777 pegam de volta quebrando; se outra pessoa quebrar, ele se perde. /loaders
+carregadores-de-chunk:
+  ativado: true
+  # Quantos carregadores cada jogador pode ter colocados
+  limite-por-jogador: 2
+
+# Carregar baú: agachado, quebrar um baú, baú com armadilha ou barril com uma ferramenta com
+# Toque Suave guarda ele no inventário com tudo dentro. Vazio, ele quebra normal. Enquanto carrega, o jogador fica lento,
+# só carrega um por vez e não consegue jogar fora nem guardar em nenhum container: pra soltar,
+# coloca no chão. Desligado, só não dá pra pegar novos (os que já estão sendo carregados continuam).
+carregar-bau:
+  ativado: true
+  # Nível da lentidão enquanto carrega (1 a 5). Carregando, também não dá pra pular.
+  lentidao: 3
+  # Os baús de cobre também podem ser carregados
+  bau-de-cobre: true
+
+# Reviver: em vez de morrer, o jogador cai e alguém pode levantar ele agachando do lado.
+# Caído ele rasteja, não faz nada, os mobs ignoram e nada machuca (menos fogo, lava, void e /kill).
+# Segurar agachar desiste. Fogo, lava, void e /kill matam direto, sem cair. Totem continua salvando.
+reviver:
+  ativado: true
+  # Quanto tempo (segundos) o jogador fica caído antes de morrer
+  tempo-caido: 30
+  # Quanto tempo (segundos) agachado do lado pra levantar alguém
+  tempo-pra-levantar: 5
+  # Quanto tempo (segundos) segurando agachar pra desistir
+  tempo-pra-desistir: 3
+  # Com quanto de vida levanta (1 = meio coração, 20 = vida cheia)
+  vida-ao-levantar: 10
+  # Quantos corações tem quem está caído. Não regenera; só outro jogador pode bater e finalizar (PvP).
+  coracoes-caido: 3
+
+# Tumbas: quando o jogador morre, os itens e o XP ficam numa tumba (uma parede com o nome dele).
+# Só o dono, os OPs e pedrogl777 abrem; os itens voltam pros mesmos slots. /tumbas lista, localiza e exclui.
+# A parede muda com a morte: lava, fogo, afogado, explosão, Nether, Fim ou pedra (sorteada).
+tumbas:
+  ativado: true
+  # Quantas tumbas cada jogador pode ter; no limite, os itens caem no chão como no jogo normal
+  limite-por-jogador: 6
+  # Depois de quantos minutos (reais) a tumba some e os itens caem no chão
+  minutos-pra-sumir: 45
+  # Cada explosão que pega a tumba tira esses minutos dela (ela não quebra)
+  minutos-por-explosao: 5
+  # Com menos itens que isso no inventário, não tem tumba: eles só caem no chão
+  minimo-de-itens: 3
+
 # Atualização automática: olha o último release no GitHub (pdrgl777/wonderutils). Se for mais novo,
 # baixa o jar pra plugins/update e ele entra sozinho quando o servidor reiniciar.
 # Pre-releases são ignorados.

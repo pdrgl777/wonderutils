@@ -1,14 +1,27 @@
 name: WonderUtils
-version: 1.1.0
+version: 1.6.0
 main: br.wonder.utils.WonderUtils
 api-version: '1.21'
-softdepend: [HeadDB]
-description: Utilidades do servidor (Click Through, proteção de drop, blocos portáteis, ações na grade e biblioteca de cabeças).
+softdepend: [HeadDB, floodgate]
+description: Utilidades do servidor (Click Through, proteção de drop, blocos portáteis, ações na grade, biblioteca de cabeças, sensor de alarme, receitas extras, ajustes, reviver e tumbas).
 commands:
   clickthrough:
     description: Liga ou desliga o Click Through só pra você.
     usage: /<command>
     aliases: [ct]
+  alarmes:
+    description: Seus alarmes e os que você tem acesso.
+    usage: /<command> [limite <jogador> <número|padrão>]
+    aliases: [alarms]
+    permission: wonderutils.alarm.use
+  loaders:
+    description: Seus carregadores de chunk (OPs veem todos).
+    usage: /<command>
+    aliases: [carregadores]
+  tumbas:
+    description: Suas tumbas (onde ficaram seus itens quando você morreu).
+    usage: /<command>
+    aliases: [graves, mortes]
   wonderutils:
     description: Comandos do Wonder Utils.
     usage: /<command> [painel|reload|atualizar]
@@ -17,3 +30,12 @@ permissions:
   wonderutils.admin:
     description: Permite abrir o painel (/wu painel), usar /wu reload e /wu atualizar, e ver os avisos de atualização. O jogador pedrogl777 também pode tudo isso, mesmo sem OP.
     default: op
+  wonderutils.alarm.use:
+    description: Criar alarmes e usar /alarmes.
+    default: true
+  wonderutils.alarm.admin:
+    description: Ver todos os alarmes, ler o registro de qualquer um e pegar qualquer alarme sem perder. OPs e pedrogl777 já podem.
+    default: op
+  wonderutils.alarm.bypass:
+    description: Não aparece no registro dos alarmes.
+    default: false

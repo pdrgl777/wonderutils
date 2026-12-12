@@ -116,7 +116,7 @@ final class PanelModule implements Listener {
         Player p = v.player;
         if (!p.isOnline()) return;
         int size = switch (v.page) {
-            case MAIN -> 36;
+            case MAIN -> Settings.SECTIONS.size() <= 9 ? 36 : 54;
             case NUMBER -> 27;
             case SECTION, LIST -> 54;
         };
@@ -172,28 +172,34 @@ final class PanelModule implements Listener {
             "§7O bloco embaixo liga e desliga a função."), false), null);
 
         List<Settings.Section> sections = Settings.SECTIONS;
-        int n = sections.size();
-        int spacing = n <= 5 ? 2 : 1;
-        int start = 4 - (n - 1) * spacing / 2;
-        for (int i = 0; i < n; i++) {
+        // up to 9 functions: one row of icons with the on/off blocks under it; more: two such rows
+        int rows = sections.size() <= 9 ? 1 : 2;
+        int firstRow = (sections.size() + rows - 1) / rows;
+        for (int i = 0; i < sections.size(); i++) {
+            int row = i < firstRow ? 0 : 1;
+            int n = row == 0 ? firstRow : sections.size() - firstRow;
+            int index = row == 0 ? i : i - firstRow;
+            int spacing = n <= 5 ? 2 : 1;
+            int col = 4 - (n - 1) * spacing / 2 + index * spacing;
+            int base = 9 + row * 18;
             Settings.Section s = sections.get(i);
-            int col = start + i * spacing;
             List<String> lore = new ArrayList<>();
             for (String d : s.desc()) lore.add("§7" + d);
             lore.add("");
             lore.add("§eClique para ver as opções");
-            put(v, 9 + col, icon(s.icon(), "§f§l" + s.name(), lore, false), () -> {
+            put(v, base + col, icon(s.icon(), "§f§l" + s.name(), lore, false), () -> {
                 v.section = s;
                 goTo(v, Page.SECTION);
             });
             boolean on = config().getBoolean(s.master());
-            put(v, 18 + col, icon(on ? Material.LIME_CONCRETE : Material.RED_CONCRETE,
+            put(v, base + 9 + col, icon(on ? Material.LIME_CONCRETE : Material.RED_CONCRETE,
                 on ? "§a✔ Ligado" : "§c✘ Desligado",
                 List.of("§7" + s.name(), "§eClique para " + (on ? "desligar" : "ligar")), false),
                 () -> setValue(v, s.master(), !on, null));
         }
-        putClose(v, 31);
-        drawRestart(v, 35);
+        int last = v.inventory.getSize() - 9;
+        putClose(v, last + 4);
+        drawRestart(v, last + 8);
     }
 
     /** Restarts through Paper's own restart (spigot.yml restart-script), after a second click. */

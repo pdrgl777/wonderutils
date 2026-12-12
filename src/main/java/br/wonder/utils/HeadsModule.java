@@ -557,6 +557,41 @@ final class HeadsModule implements Listener {
 
     private void askSearch(View v) {
         Player p = v.player;
+        if (isBedrock(p)) {
+            p.closeInventory();
+            // the form only shows once the chest menu is really closed on the phone
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (!p.isOnline() || !enabled) return;
+                boolean sent;
+                try {
+                    sent = BedrockForms.askText(plugin, p, "Pesquisar cabeça", "Qual cabeça você procura?",
+                        "pizza, livro, flor, tnt...", text -> {
+                            if (!p.isOnline() || !enabled) return;
+                            if (text == null || text.isBlank()) show(v);
+                            else runSearch(v, text.trim());
+                        });
+                } catch (LinkageError e) {
+                    sent = false;
+                }
+                if (!sent) askInChat(v);
+            }, 10L);
+            return;
+        }
+        askInChat(v);
+    }
+
+    /** Only touches the Floodgate classes when Floodgate is there: without it they don't even load. */
+    private static boolean isBedrock(Player p) {
+        if (!Bukkit.getPluginManager().isPluginEnabled("floodgate")) return false;
+        try {
+            return BedrockForms.isBedrock(p);
+        } catch (LinkageError e) {
+            return false;
+        }
+    }
+
+    private void askInChat(View v) {
+        Player p = v.player;
         searching.put(p.getUniqueId(), v);
         searchUntil.put(p.getUniqueId(), System.currentTimeMillis() + 120_000);
         p.closeInventory();
@@ -578,6 +613,12 @@ final class HeadsModule implements Listener {
                 show(v);
                 return;
             }
+            runSearch(v, text);
+        });
+    }
+
+    private void runSearch(View v, String text) {
+        {
             HeadLibrary lib = library(v.player);
             if (lib == null) return;
             v.player.sendMessage(txt("§7Procurando §f" + text + "§7..."));
@@ -600,7 +641,7 @@ final class HeadsModule implements Listener {
                     v.page = 0;
                     show(v);
                 }));
-        });
+        }
     }
 
     /** Searches the English version and what was typed, English results first, no repeats. */

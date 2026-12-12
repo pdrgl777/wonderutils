@@ -7,10 +7,13 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryAction;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryCreativeEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.plugin.Plugin;
@@ -31,10 +34,14 @@ final class DropProtectModule implements Listener {
 
     private record Pending(Material type, long until) {}
 
+    /** The slot an item was last picked up from onto the cursor, in which screen. */
+    private record Pick(InventoryView view, int rawSlot) {}
+
     private final Plugin plugin;
     private final Map<UUID, Pending> pending = new HashMap<>();
     /** Inventory drops that were just confirmed at the click, so the drop event lets them through. */
     private final Map<UUID, Material> approved = new HashMap<>();
+    private final Map<UUID, Pick> picks = new HashMap<>();
     private final List<Pattern> patterns = new ArrayList<>();
     private boolean enabled = true;
     private boolean bows = true;
@@ -68,6 +75,7 @@ final class DropProtectModule implements Listener {
         }
         pending.clear();
         approved.clear();
+        picks.clear();
     }
 
     /**
@@ -96,7 +104,53 @@ final class DropProtectModule implements Listener {
             return;
         }
         event.setCancelled(true);
-        Bukkit.getScheduler().runTask(plugin, player::updateInventory);
+        boolean fromCursor = event.getAction() == InventoryAction.DROP_ALL_CURSOR
+            || event.getAction() == InventoryAction.DROP_ONE_CURSOR;
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (fromCursor) returnCursor(player);
+            player.updateInventory();
+        });
+    }
+
+    /**
+     * Remembers where the item on the cursor came from. Bedrock touch screens (through Geyser)
+     * drop by picking the item up and then "clicking outside", so a cancelled drop leaves the item
+     * on the cursor; when the screen closes the server would push it into another slot, or onto
+     * the ground with a full inventory. Knowing the slot lets it go straight back.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPick(InventoryClickEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) return;
+        switch (event.getAction()) {
+            case PICKUP_ALL, PICKUP_HALF, PICKUP_ONE, PICKUP_SOME, SWAP_WITH_CURSOR ->
+                picks.put(player.getUniqueId(), new Pick(event.getView(), event.getRawSlot()));
+            default -> { }
+        }
+    }
+
+    /** Puts the cursor item back in the slot it was picked from, if that slot can take it. */
+    private void returnCursor(Player player) {
+        if (!player.isOnline()) return;
+        InventoryView view = player.getOpenInventory();
+        ItemStack cursor = view.getCursor();
+        Pick pick = picks.get(player.getUniqueId());
+        if (cursor == null || cursor.getType().isAir() || pick == null || pick.view() != view) return;
+        if (pick.rawSlot() < 0 || pick.rawSlot() >= view.countSlots()) return;
+        ItemStack there = view.getItem(pick.rawSlot());
+        if (there == null || there.getType().isAir()) {
+            view.setItem(pick.rawSlot(), cursor);
+        } else if (there.isSimilar(cursor) && there.getAmount() + cursor.getAmount() <= there.getMaxStackSize()) {
+            there.setAmount(there.getAmount() + cursor.getAmount());
+            view.setItem(pick.rawSlot(), there);
+        } else {
+            return; // the slot got something else meanwhile: leave it on the cursor, like vanilla
+        }
+        view.setCursor(null);
+    }
+
+    @EventHandler
+    public void onClose(InventoryCloseEvent event) {
+        picks.remove(event.getPlayer().getUniqueId());
     }
 
     /** Every other drop: mostly Q with the item in hand, outside any inventory screen. */
@@ -144,6 +198,7 @@ final class DropProtectModule implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         pending.remove(event.getPlayer().getUniqueId());
         approved.remove(event.getPlayer().getUniqueId());
+        picks.remove(event.getPlayer().getUniqueId());
     }
 
     private boolean isValuable(ItemStack item) {

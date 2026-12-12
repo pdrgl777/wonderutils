@@ -3,12 +3,13 @@ plugins {
 }
 
 group = "br.wonder"
-version = "1.1.0"
+version = "1.6.0"
 
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://jitpack.io")
+    maven("https://repo.opencollab.dev/main/")
 }
 
 dependencies {
@@ -16,6 +17,8 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     // API do HeadDB (plugin separado, opcional): a biblioteca de cabeças pesquisa por ele
     compileOnly("com.github.SilentDevelopment.HeadDB:headdb-api:7.0.0-rc.8")
+    // API do Floodgate (opcional): jogador Bedrock digita a pesquisa num formulário em vez do chat
+    compileOnly("org.geysermc.floodgate:api:2.2.5-SNAPSHOT")
 }
 
 java {
